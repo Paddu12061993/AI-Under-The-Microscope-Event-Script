@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Under The Microscope — Full Event Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green-deep:    #1B3E2D;
+  --green-mid:     #2A6648;
+  --green-soft:    #3D8B65;
+  --green-pale:    #EAF4EE;
+  --green-rule:    #C4DDD0;
+  --yellow:        #E8C94A;
+  --yellow-pale:   #FDF7DC;
+  --yellow-deep:   #B89A20;
+  --yellow-mid:    #C9A82C;
+  --teal-deep:     #1A3D3D;
+  --teal-mid:      #2A6060;
+  --teal-soft:     #3D8B8B;
+  --teal-pale:     #EAF4F4;
+  --teal-rule:     #C4DDDD;
+  --slate-deep:    #2C3650;
+  --slate-mid:     #3D4F72;
+  --slate-soft:    #5B6E94;
+  --slate-pale:    #EEF1F7;
+  --slate-rule:    #CDD3E0;
+  --ink:           #080808;
+  --ink-muted:     #4A5550;
+  --ink-faint:     #8A9B93;
+  --cream:         #FAFCFB;
+  --white:         #FFFFFF;
+  --nav-width:     220px;
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Source Serif 4', Georgia, serif;
+  --font-mono:     'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: #E4EAE5;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--nav-width);
+  height: 100vh;
+  background: var(--green-deep);
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-brand {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-brand-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.nav-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-top: 3px;
+}
+
+.nav-section {
+  padding: 10px 0 4px;
+}
+
+.nav-section-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  padding: 0 18px 6px;
+}
+
+.nav-item {
+  display: block;
+  padding: 7px 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+
+.nav-item:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.04); }
+.nav-item.active { color: var(--white); border-left-color: var(--green-soft); background: rgba(255,255,255,0.06); }
+.nav-item.host-varun.active  { border-left-color: var(--green-soft); }
+.nav-item.host-shravan.active { border-left-color: var(--yellow); }
+.nav-item.host-prathik.active { border-left-color: #7A9FBF; }
+.nav-item.host-anantha.active { border-left-color: var(--teal-soft); }
+
+.nav-host-pip {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 14px;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.pip-varun   { background: var(--green-mid); color: #fff; }
+.pip-shravan { background: var(--yellow-mid); color: #fff; }
+.pip-prathik { background: var(--slate-mid); color: #fff; }
+.pip-anantha { background: var(--teal-mid); color: #fff; }
+
+/* MAIN */
+.main {
+  margin-left: var(--nav-width);
+  padding: 40px 32px 80px;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--cream);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(27,62,45,0.14), 0 1px 4px rgba(27,62,45,0.08);
+}
+
+/* COVER */
+.cover {
+  background: var(--green-deep);
+  padding: 56px 52px 48px;
+}
+
+.cover-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(232,201,74,0.75);
+  margin-bottom: 22px;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--yellow);
+}
+
+.cover-subtitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 40px;
+}
+
+.cover-rule {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 24px;
+}
+
+.cover-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.cover-meta-item label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 4px;
+}
+
+.cover-meta-item span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.8);
+}
+
+.cover-badge {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 5px 12px;
+  border: 1px solid rgba(232,201,74,0.3);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232,201,74,0.65);
+}
+
+/* COLOUR KEY */
+.colour-key {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--green-deep);
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.colour-key-item {
+  padding: 18px 52px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.colour-key-item:first-child { border-right: 1px solid rgba(255,255,255,0.07); }
+
+.colour-swatch {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.swatch-green   { background: var(--green-soft); }
+.swatch-yellow  { background: var(--yellow); }
+.swatch-slate   { background: var(--slate-soft); }
+.swatch-teal    { background: var(--teal-soft); }
+
+.colour-key-name {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 1px;
+}
+
+.colour-key-role {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* RUN OF SHOW */
+.ros-section {
+  padding: 44px 52px;
+  border-bottom: 1px solid var(--green-rule);
+}
+
+.ros-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  margin-bottom: 18px;
+}
+
+.ros-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ros-table thead th {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: left;
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid var(--green-rule);
+  font-weight: 500;
+}
+
+.ros-table thead th:last-child { text-align: right; padding-right: 0; }
+
+.ros-table tbody tr { border-bottom: 1px solid var(--green-rule); }
+.ros-table tbody tr:last-child { border-bottom: none; }
+
+.ros-table tbody td {
+  padding: 10px 12px 10px 0;
+  vertical-align: top;
+  font-size: 12.5px;
+  font-weight: 300;
+}
+
+.ros-table tbody td:last-child { text-align: right; padding-right: 0; color: var(--ink-faint); }
+
+.ros-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--green-soft);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.ros-segment { font-weight: 500; color: var(--ink); font-family: var(--font-body); }
+.ros-who { color: var(--ink-muted); font-size: 11.5px; font-weight: 300; }
+.ros-dur { font-family: var(--font-mono); font-size: 11px; }
+
+/* HOST HEADER */
+.host-header {
+  padding: 26px 52px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--green-rule);
+}
+
+.host-header.host-varun   { background: var(--green-pale); }
+.host-header.host-shravan { background: var(--yellow-pale); }
+.host-header.host-prathik { background: var(--slate-pale); }
+.host-header.host-anantha { background: var(--teal-pale); }
+
+.host-pip {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.host-varun   .host-pip { background: var(--green-mid);  color: var(--white); }
+.host-shravan .host-pip { background: var(--yellow-deep); color: var(--white); }
+.host-prathik .host-pip { background: var(--slate-mid);  color: var(--white); }
+.host-anantha .host-pip { background: var(--teal-mid);   color: var(--white); }
+
+.host-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.2;
+}
+
+.host-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* KEYNOTE PLACEHOLDER */
+.keynote-placeholder {
+  padding: 28px 52px;
+  border-bottom: 1px solid var(--green-rule);
+  background: var(--green-pale);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.keynote-placeholder-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--green-rule);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.keynote-placeholder-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+}
+
+.keynote-placeholder-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  font-weight: 300;
+}
+
+/* SCRIPT SECTION */
+.script-section {
+  padding: 0 52px;
+  border-bottom: 1px solid var(--green-rule);
+}
+
+.section-header {
+  padding: 28px 0 0;
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  margin-bottom: 5px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 4px;
+}
+
+.section-meta {
+  display: flex;
+  gap: 18px;
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--green-rule);
+  margin-bottom: 24px;
+}
+
+.section-meta span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+}
+
+.section-meta span strong { color: var(--green-soft); font-weight: 500; }
+
+/* Teal section numbers for Anantha */
+.anantha .section-number,
+.anantha .section-meta span strong { color: var(--teal-soft); }
+.anantha .section-title { color: var(--teal-deep); }
+
+/* Slate section numbers for Prathik */
+.prathik .section-number,
+.prathik .section-meta span strong { color: var(--slate-soft); }
+.prathik .section-title { color: var(--slate-deep); }
+
+/* Yellow section for Shravan */
+.shravan .section-number,
+.shravan .section-meta span strong { color: var(--yellow-mid); }
+.shravan .section-title { color: var(--green-deep); }
+
+/* BEAT */
+.beat { margin-bottom: 26px; }
+
+.beat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.beat-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--green-rule);
+}
+
+.anantha .beat-label { color: var(--teal-soft); }
+.anantha .beat-label::after { background: var(--teal-rule); }
+
+.prathik .beat-label { color: var(--slate-soft); }
+.prathik .beat-label::after { background: var(--slate-rule); }
+
+.shravan .beat-label { color: var(--yellow-mid); }
+
+/* SPOKEN */
+.spoken {
+  border-left: 2px solid var(--green-soft);
+  background: var(--white);
+  padding: 18px 24px;
+  border-radius: 0 2px 2px 0;
+  margin-bottom: 10px;
+}
+
+.spoken-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-soft);
+  font-weight: 500;
+  margin-bottom: 10px;
+  opacity: 0.65;
+}
+
+.spoken p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink);
+  margin-bottom: 9px;
+  font-weight: 400;
+}
+
+.spoken p:last-child { margin-bottom: 0; }
+
+/* Opening/VoT tighter spacing */
+.tight-spoken .spoken p {
+  line-height: 1.62;
+  margin-bottom: 6px;
+}
+
+/* Shravan spoken */
+.shravan .spoken { border-left-color: var(--yellow-deep); }
+.shravan .spoken-tag { color: var(--yellow-deep); }
+
+/* Anantha spoken */
+.anantha .spoken { border-left-color: var(--teal-soft); }
+.anantha .spoken-tag { color: var(--teal-soft); }
+
+/* Prathik spoken */
+.prathik .spoken { border-left-color: var(--slate-soft); }
+.prathik .spoken-tag { color: var(--slate-soft); }
+
+/* STAGE DIRECTIONS */
+.stage-directions {
+  background: var(--green-pale);
+  border: 1px solid var(--green-rule);
+  border-radius: 2px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.stage-dir-item {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--green-mid);
+  line-height: 1.55;
+  padding: 2px 0;
+  display: flex;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.stage-dir-item::before {
+  content: 'x';
+  font-style: normal;
+  color: var(--green-soft);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.prathik .stage-directions { background: var(--slate-pale); border-color: var(--slate-rule); }
+.prathik .stage-dir-item { color: var(--slate-mid); }
+.prathik .stage-dir-item::before { color: var(--slate-soft); }
+
+.anantha .stage-directions { background: var(--teal-pale); border-color: var(--teal-rule); }
+.anantha .stage-dir-item { color: var(--teal-mid); }
+.anantha .stage-dir-item::before { color: var(--teal-soft); }
+
+/* VERIFY NOTE */
+.verify-note {
+  background: var(--yellow-pale);
+  border: 1px solid rgba(232,201,74,0.4);
+  border-left: 2px solid var(--yellow);
+  border-radius: 0 2px 2px 0;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.verify-note::before {
+  content: 'VERIFY BEFORE EVENT  ';
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow-deep);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* DEMO BLOCK — Prathik stages */
+.demo-block {
+  border: 1px solid var(--slate-rule);
+  border-radius: 2px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.demo-block-header {
+  background: var(--slate-pale);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--slate-rule);
+}
+
+.demo-block-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-mid);
+  font-weight: 500;
+}
+
+.demo-block-timing {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--slate-soft);
+}
+
+.demo-block-body { padding: 0; }
+
+.demo-sub {
+  padding: 14px 18px;
+}
+
+.demo-sub + .demo-sub {
+  border-top: 1px dashed var(--slate-rule);
+}
+
+.demo-sub-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate-soft);
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.demo-sub p {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 7px;
+  font-weight: 400;
+}
+
+.demo-sub p:last-child { margin-bottom: 0; }
+
+/* FIRESIDE QUESTION CARD */
+.fireside-act {
+  margin-bottom: 8px;
+}
+
+.fireside-act-header {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fireside-act-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--teal-rule);
+}
+
+.fireside-q {
+  border: 1px solid var(--teal-rule);
+  border-left: 2px solid var(--teal-soft);
+  border-radius: 0 2px 2px 0;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.fireside-q-meta {
+  background: var(--teal-pale);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--teal-rule);
+}
+
+.fireside-q-panellist {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--teal-mid);
+  letter-spacing: 0.08em;
+}
+
+.fireside-q-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--teal-soft);
+  opacity: 0.7;
+}
+
+.fireside-q-text {
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* OBJECTION BLOCK */
+.objection-block {
+  background: var(--slate-pale);
+  border: 1px solid var(--slate-rule);
+  border-radius: 2px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.objection-item {
+  margin-bottom: 14px;
+}
+
+.objection-item:last-child { margin-bottom: 0; }
+
+.objection-q {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--slate-deep);
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+
+.objection-a {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+/* FOOTER */
+.doc-footer {
+  padding: 20px 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-deep);
+}
+
+.doc-footer-brand {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(255,255,255,0.4);
+}
+
+.doc-footer-conf {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+}
+
+.host-header.varun-returns {
+  border-top: 1px solid var(--green-rule);
+}
+
+/* PRINT */
+@media print {
+  @page { size: A4; margin: 14mm 12mm 16mm; }
+
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  html { font-size: 12.5px; }
+
+  body { background: var(--white) !important; margin: 0 !important; padding: 0 !important; }
+
+  .nav { display: none !important; }
+
+  .main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
+  .page {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: var(--white) !important;
+    overflow: visible !important;
+  }
+
+  /* --- PAGE BREAK RULES --- */
+
+  /* Every host header starts a fresh page — no exceptions */
+  .host-header {
+    page-break-before: always !important;
+    break-before: page !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Cover block: never break before */
+  .cover {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* Cover + colour-key + ROS stay together as opening unit */
+  .cover, .colour-key, .ros-section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Sections and beats flow freely — no avoid on large blocks
+     (browser pushes whole block to next page causing white gaps) */
+  .script-section  { page-break-inside: auto !important; break-inside: auto !important; }
+  .beat            { page-break-inside: auto !important; break-inside: auto !important; }
+  .spoken          { page-break-inside: auto !important; break-inside: auto !important; border-radius: 0 !important; }
+  .fireside-act    { page-break-inside: auto !important; break-inside: auto !important; }
+  .demo-block      { page-break-inside: auto !important; break-inside: auto !important; }
+
+  /* Only keep avoid on small atomic elements that must not orphan */
+  .beat-label          { page-break-after: avoid !important; break-after: avoid !important; }
+  .section-number      { page-break-after: avoid !important; break-after: avoid !important; }
+  .section-header      { page-break-after: avoid !important; break-after: avoid !important; }
+  .section-meta        { page-break-after: avoid !important; break-after: avoid !important; }
+  .demo-block-header   { page-break-after: avoid !important; break-after: avoid !important; }
+  .fireside-act-header { page-break-after: avoid !important; break-after: avoid !important; }
+  .fireside-q-meta     { page-break-after: avoid !important; break-after: avoid !important; }
+  .stage-directions    { page-break-after: avoid !important; break-after: avoid !important; }
+  .spoken-tag          { page-break-after: avoid !important; break-after: avoid !important; }
+  .demo-sub-label      { page-break-after: avoid !important; break-after: avoid !important; }
+  .objection-q         { page-break-after: avoid !important; break-after: avoid !important; }
+  .verify-note         { page-break-inside: avoid !important; break-inside: avoid !important; }
+
+  /* Keynote placeholder: keep together and glue to what follows */
+  .keynote-placeholder {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Footer: normal flow, stays on last page only */
+  .doc-footer {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+    padding: 14px 28px !important;
+  }
+
+  .page { padding-bottom: 0 !important; }
+
+  /* --- PADDING (no double-stacking with @page margins) --- */
+  .cover               { padding: 32px 28px 28px !important; }
+  .colour-key-item     { padding: 12px 28px !important; }
+  .ros-section         { padding: 28px 28px !important; }
+  .host-header         { padding: 18px 28px !important; }
+  .script-section      { padding-left: 28px !important; padding-right: 28px !important; }
+  .keynote-placeholder { padding: 18px 28px !important; }
+  .doc-footer          { padding: 14px 28px !important; }
+  .cover-title         { font-size: 38px !important; }
+}
+
+@media (max-width: 768px) {
+  .nav { display: none; }
+  .main { margin-left: 0; padding: 0; }
+  .page { border-radius: 0; }
+  .cover { padding: 36px 28px 32px; }
+  .cover-title { font-size: 38px; }
+  .cover-meta { grid-template-columns: 1fr 1fr; }
+  .colour-key { grid-template-columns: 1fr; }
+  .colour-key-item { padding: 14px 28px; }
+  .ros-section, .script-section { padding-left: 28px; padding-right: 28px; }
+  .host-header { padding: 20px 28px; }
+  .doc-footer { padding: 16px 28px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="siteNav">
+  <div class="nav-brand">
+    <div class="nav-brand-name">AI Under The Microscope</div>
+    <div class="nav-brand-sub">Full Event Script</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Document</div>
+    <a class="nav-item" onclick="jumpTo('cover')">Cover</a>
+    <a class="nav-item" onclick="jumpTo('ros')">Run of Show</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Varun</div>
+    <a class="nav-item host-varun" onclick="jumpTo('varun-header')"><span class="nav-host-pip pip-varun">V</span>Varun</a>
+    <a class="nav-item host-varun" onclick="jumpTo('s1')">S1. Opening Remarks</a>
+    <a class="nav-item host-varun" onclick="jumpTo('s2')">S2. Keynote Intro</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Varun (Cont.)</div>
+    <a class="nav-item host-varun" onclick="jumpTo('s3-header')">S3. Thank Pranav + Intro Prathik</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Prathik</div>
+    <a class="nav-item host-prathik" onclick="jumpTo('prathik-header')"><span class="nav-host-pip pip-prathik">P</span>Prathik</a>
+    <a class="nav-item host-prathik" onclick="jumpTo('s-demo')">Demo Script: AI CFO</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Varun (Cont.)</div>
+    <a class="nav-item host-varun" onclick="jumpTo('s4')">S4. Thank Prathik + Intro Fireside</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Anantha</div>
+    <a class="nav-item host-anantha" onclick="jumpTo('anantha-header')"><span class="nav-host-pip pip-anantha">A</span>Anantha</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('s-fireside')">Fireside Bridge</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('act1')">Act 1: Market</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('act2')">Act 2: Structure</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('act3')">Act 3: Regulation</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('act4')">Act 4: Exit</a>
+    <a class="nav-item host-anantha" onclick="jumpTo('act5')">Act 5: Closing</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Varun (Cont.)</div>
+    <a class="nav-item host-varun" onclick="jumpTo('s5-header')">S5. Close Fireside + Intro Shravan</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Shravan</div>
+    <a class="nav-item host-shravan" onclick="jumpTo('shravan-header')"><span class="nav-host-pip pip-shravan">S</span>Shravan R K</a>
+    <a class="nav-item host-shravan" onclick="jumpTo('s6')">S6. Vote of Thanks</a>
+  </div>
+</nav>
+
+<div class="main">
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover" id="cover">
+    <div class="cover-eyebrow">Bloomtree Business Advisors · In Partnership with 3one4 Capital</div>
+    <div class="cover-title">AI Under<br>The <em>Microscope</em></div>
+    <div class="cover-subtitle">Full Event Script · Spoken Word</div>
+    <div class="cover-rule"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Date and Time</label>
+        <span>5:45 PM to 8:15 PM</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Location</label>
+        <span>Bengaluru</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Version</label>
+        <span>V2 · April 2026</span>
+      </div>
+    </div>
+    <div class="cover-badge">Confidential · For Emcee and Host Use Only</div>
+  </div>
+
+  <!-- COLOUR KEY -->
+  <div class="colour-key">
+    <div class="colour-key-item">
+      <div class="colour-swatch swatch-green"></div>
+      <div>
+        <div class="colour-key-name">Varun</div>
+        <div class="colour-key-role">Opening Remarks · Keynote Intro · Transitions · Fireside Intros · Close</div>
+      </div>
+    </div>
+    <div class="colour-key-item">
+      <div class="colour-swatch swatch-yellow"></div>
+      <div>
+        <div class="colour-key-name">Shravan R K</div>
+        <div class="colour-key-role">Vote of Thanks · Audience Close · Dinner Handoff</div>
+      </div>
+    </div>
+    <div class="colour-key-item">
+      <div class="colour-swatch swatch-slate"></div>
+      <div>
+        <div class="colour-key-name">Prathik</div>
+        <div class="colour-key-role">AI CFO Live Demo · Product Walkthrough</div>
+      </div>
+    </div>
+    <div class="colour-key-item">
+      <div class="colour-swatch swatch-teal"></div>
+      <div>
+        <div class="colour-key-name">Anantha Padmanabha H S</div>
+        <div class="colour-key-role">Fireside Moderator · All 15 Questions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RUN OF SHOW -->
+  <div class="ros-section" id="ros">
+    <div class="ros-label">Run of Show</div>
+    <table class="ros-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Segment</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ros-time">5:45 PM</td>
+          <td><span class="ros-segment">Opening Remarks</span><br><span class="ros-who">Varun: welcome, Bloomtree intro, scene-setting</span></td>
+          <td class="ros-dur">~10 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">6:00 PM</td>
+          <td><span class="ros-segment">Keynote Introduction</span><br><span class="ros-who">Varun: full intro for Pranav Pai</span></td>
+          <td class="ros-dur">~3 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">6:00 to 6:30 PM</td>
+          <td><span class="ros-segment">Keynote Address</span><br><span class="ros-who">Pranav Pai · Managing Partner, 3one4 Capital</span></td>
+          <td class="ros-dur">30 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">6:30 PM</td>
+          <td><span class="ros-segment">Thanks Pranav + Intro Prathik</span><br><span class="ros-who">Varun: transition into AI CFO Demo</span></td>
+          <td class="ros-dur">~2 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">6:35 to 6:55 PM</td>
+          <td><span class="ros-segment">Bloomtree AI CFO Demo</span><br><span class="ros-who">Prathik: live product walkthrough</span></td>
+          <td class="ros-dur">~14 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">6:55 PM</td>
+          <td><span class="ros-segment">Thanks Demo + Fireside Intros</span><br><span class="ros-who">Varun: intro all 3 panellists and Anantha</span></td>
+          <td class="ros-dur">~5 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">7:00 to 8:00 PM</td>
+          <td><span class="ros-segment">Fireside Chat</span><br><span class="ros-who">Moderated by Anantha Padmanabha H S</span></td>
+          <td class="ros-dur">60 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">8:00 PM</td>
+          <td><span class="ros-segment">Close Fireside + Handoff to Shravan</span><br><span class="ros-who">Varun: bridge line, brings Shravan on stage</span></td>
+          <td class="ros-dur">~1 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">8:00 to 8:15 PM</td>
+          <td><span class="ros-segment">Vote of Thanks</span><br><span class="ros-who">Shravan: speakers, team, audience, close</span></td>
+          <td class="ros-dur">~10 min</td>
+        </tr>
+        <tr>
+          <td class="ros-time">8:15 PM</td>
+          <td><span class="ros-segment">Dinner and Networking</span><br><span class="ros-who">Shravan: final line, open floor</span></td>
+          <td class="ros-dur">Open</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- VARUN HOST HEADER -->
+  <div class="host-header host-varun" id="varun-header">
+    <div class="host-pip">V</div>
+    <div>
+      <div class="host-name">Varun</div>
+      <div class="host-role">Emcee · Bloomtree Business Advisors</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: OPENING REMARKS -->
+  <div class="script-section tight-spoken" id="s1">
+    <div class="section-header">
+      <div class="section-number">Section 1</div>
+      <div class="section-title">Opening Remarks</div>
+      <div class="section-meta">
+        <span><strong>~10 min</strong></span>
+        <span><strong>5:45 PM</strong></span>
+        <span>Varun walks to centre stage</span>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 1: Arrival</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Good evening.</p>
+        <p>Welcome to AI Under The Microscope, presented by Bloomtree Advisors in partnership with 3one4 Capital.</p>
+        <p>My name is Varun, and I have the privilege of being your host for this evening.</p>
+        <p>Before anything else, I want you to do something.</p>
+        <p>Look around this room.</p>
+        <p>Every person here was hand-picked to be here. This is not an open event. This room was built with intention, and we are delighted that you are a part of it and have chosen to be here.</p>
+        <p>That means something. I hope you feel it, all throughout.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 2: About Varun</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>A little about me, just so you know who is standing here tonight.</p>
+        <p>I notice that everyone in a room like this loves multi-tasking: handling ten things at once, switching context mid-sentence, and making it all look effortless.</p>
+        <p>I do something similar, except I call mine Multi-Taxing.</p>
+        <p>I am an International Taxation expert, working across the tax systems of India and multiple countries, helping founders and businesses navigate the complexity that comes with building at scale, across borders.</p>
+        <p>Which means I have sat in enough founder meetings, investor conversations, and boardrooms, across enough geographies, to know one thing clearly: the questions that truly matter are rarely the ones that get asked on stage.</p>
+        <p>They get asked in the room after. At the dinner table. In the ten-minute window when someone finally says the thing they have been sitting on all evening.</p>
+        <p>Tonight, I want to create the perfect conditions for those conversations to happen. That is what I am here for.</p>
+        <p>And the best way I know how to do that is to start with the right framing.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 3A: Who We Are</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Tonight's event is hosted by Bloomtree Business Advisors, and I want to tell you who we are, because the answer is not what most people expect.</p>
+        <p>We built Bloomtree with a simple conviction: that most finance functions inside startups cannot be handled internally. Not because founders are careless, but because the traditional CFO for early stage companies is non-existent in the era of speed, ambiguity, and the capital intensity of building a company from zero.</p>
+        <p>It was designed for a world of quarterly reports and annual audits at a growth stage. Not for a world where your burn rate is a strategic variable, your runway is a negotiation lever, and the way you tell your financial story can open or close a funding round.</p>
+        <p>We built Bloomtree to close that gap.</p>
+        <p>We work as an extension of the founder's leadership team. Not as an external vendor. Not as a compliance checkbox. We sit inside the room where decisions are made, we carry the numbers, and we help founders move faster with more clarity and fewer financial surprises.</p>
+        <p>Our tagline is what we resonate with: Growing Value, Guiding Growth.</p>
+        <p>Everything we do, every engagement, every product, every conversation, comes back to that.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 3B: The AI Chapter</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>And we are not standing still.</p>
+        <p>Because here is what we have recognised: the same technology that is reshaping every other function inside a company is now reshaping finance. And if you are a founder, this matters enormously.</p>
+        <p>Tonight, later in the programme, you will get a first look at the Bloomtree AI CFO, a product we have been building and are currently testing in the market with real founders and real financial data.</p>
+        <p>This is not a concept deck or a vision slide. This is a working product, in active testing, with early users, generating early results. What you will see tonight is where it stands right now.</p>
+        <p>We are genuinely excited about what we are seeing. And we think you will be too.</p>
+        <p>That demo and those details are coming shortly. Hold that thought.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 3C: Acknowledging 3one4</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>As I say that, I also want to acknowledge that tonight is made possible in partnership with 3one4 Capital.</p>
+        <p>3one4 Capital is not just a co-host for this evening. They are one of India's most respected early-stage venture capital firms: a firm that has spent the last decade backing some of this country's most consequential companies, from the earliest stages, before the ideas were obvious or the markets were ready.</p>
+        <p>Their portfolio spans over 100 investments and five unicorns. Their track record has made them the benchmark for early-stage investing in India.</p>
+        <p>We are deeply grateful for their partnership on this evening. And you will hear from them very shortly, in a way that will make very clear why we chose to build this event with them.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 4: Why Tonight Matters</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Now, let me tell you what tonight is actually about.</p>
+        <p>We are living through one of the most disorienting moments in the history of technology and capital. AI is no longer a thesis. It is a market. It is a category. And for many of you in this room, it is your company.</p>
+        <p>But here is the problem.</p>
+        <p>Most of the conversations about AI companies, in the media, in pitch rooms, in analyst reports, are still happening at the surface. They are talking about products, features, demos, and whether the model is proprietary or fine-tuned.</p>
+        <p>What is not being talked about, not clearly, not honestly, is what is underneath.</p>
+        <p>How do sophisticated investors actually evaluate an AI company? Not the pitch. Not the demo. The structure. The unit economics. The real moat. The path to exit.</p>
+        <p>What does it look like when capital sits across from an AI founder, and what are the questions that get asked in the room that never make it into the term sheet?</p>
+        <p>And when an AI company does reach an exit, what actually drove that outcome? The technology? The team? The timing? The financial architecture that nobody on the outside ever saw?</p>
+        <p>These are the questions that separate an AI company from a very expensive proof of concept.</p>
+        <p>These are the exact conversations we are curating tonight. This is how we want to put AI Under The Microscope. In this room. With these people. Tonight.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 5: The Bridge</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Without further ado, let's jump into the core of tonight's conversations. Our programme tonight moves in three parts.</p>
+        <p>First, a keynote address. The macro view. How the people who have spent the last decade backing India's most important companies are thinking about AI right now. Where the real value is being built. And what the next ten years could look like.</p>
+        <p>Second, a live product demonstration from our team at Bloomtree. A ground-level look at what AI-native financial intelligence actually looks like in practice.</p>
+        <p>And third, a fireside conversation. A closed-door discussion with three people who sit at very different junctures in the AI company lifecycle: an investor who has helped shape the regulatory architecture of Indian venture capital, a builder who backs founders before they have a pitch deck, and a founder who is living the question we are here to discuss, in real time, right now.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: KEYNOTE INTRO -->
+  <div class="script-section" id="s2">
+    <div class="section-header">
+      <div class="section-number">Section 2</div>
+      <div class="section-title">Keynote Introduction: Pranav Pai</div>
+      <div class="section-meta">
+        <span><strong>~3 min</strong></span>
+        <span><strong>6:00 PM</strong></span>
+        <span>Varun</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Confirm with Vivek: Pranav is in the wings BEFORE starting this intro</div>
+      <div class="stage-dir-item">Step left as you finish his name; Pranav enters from stage right</div>
+      <div class="stage-dir-item">Lead and sustain applause until he reaches the mic. Shake hands. Step off.</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 6A: Context</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Let us move onto bringing knowledge, wisdom and experience onto this stage with the Keynote Address.</p>
+        <p>In 2016, before AI was a category, before every pitch deck had a machine learning slide, before any of this was obvious, one firm decided to build a venture capital platform in Bengaluru, from scratch, with a contrarian point of view.</p>
+        <p>The thesis was this: that great companies could be built from India, for India, and for the world. That the investors who backed them should be operators first, not finance professionals. And that the most important stage of a company's lifecycle is the one that happens before consensus forms: before the idea is obvious, before the market is crowded, before the money follows.</p>
+        <p>That firm was 3one4 Capital.</p>
+        <p>Today, that contrarian bet looks like this: over 100 investments. Five unicorns. Fully returned Fund I within a standard seven-year cycle. Over eleven billion dollars in cumulative portfolio value created. And a reputation that has made them the benchmark for early-stage venture capital in India.</p>
+      </div>
+    </div>
+
+    <div class="verify-note">Confirm 'Fund I returning nearly six times' with 3one4 Capital team before the event</div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 6B: The Person</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>The person who built that firm, who has been its investment conscience and driving force from day one, is tonight's keynote speaker, Mr. Pranav Pai.</p>
+        <p>He holds a Master's degree in Electrical Engineering from Stanford University. He has spent the last decade not just deploying capital, but doing the real work: sitting on boards, shaping companies, asking the questions most investors miss to ask until it is too late.</p>
+        <p>His thesis for the next decade is one of the most interesting ideas in Indian venture capital right now.</p>
+      </div>
+    </div>
+
+    <div class="verify-note">Confirm 'Service as Software' framing with Pranav Pai; verify this is his current thesis language</div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 6C: The Question and Handoff</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>But before I bring him on, one question. The question I hope this evening begins to answer.</p>
+        <p>If AI is genuinely reshaping every industry, if the companies being built right now will look nothing like the companies of the last decade, are we still evaluating them with the same frameworks we used a decade ago, or have things changed?</p>
+        <p>Are we still reaching for ARR multiples and net revenue retention when we are looking at companies whose real moat is not a contract? It is a model, a dataset, and a compounding feedback loop that most traditional financial frameworks cannot even see.</p>
+        <p>I do not have the answer to that.</p>
+        <p>But the person who comes after me has spent the last ten years getting closer to one than almost anyone else in this country.</p>
+        <p>Ladies and gentlemen, please welcome the Managing Partner and Chief Investment Officer of 3one4 Capital:</p>
+        <p><strong>Pranav Pai.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYNOTE PLACEHOLDER -->
+  <div class="keynote-placeholder">
+    <div class="keynote-placeholder-icon">*</div>
+    <div>
+      <div class="keynote-placeholder-text">Pranav Pai · Keynote Address</div>
+      <div class="keynote-placeholder-sub">30 minutes · 6:00 to 6:30 PM · No script required</div>
+    </div>
+  </div>
+
+  <!-- VARUN RETURNS: SECTION 3 -->
+  <div class="host-header host-varun varun-returns" id="s3-header">
+    <div class="host-pip">V</div>
+    <div>
+      <div class="host-name">Varun</div>
+      <div class="host-role">Returns to Stage · Thanks Pranav + Intro Prathik</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: THANKS PRANAV + INTRO PRATHIK -->
+  <div class="script-section" id="s3">
+    <div class="section-header">
+      <div class="section-number">Section 3</div>
+      <div class="section-title">Thanks Pranav + Intro: Prathik</div>
+      <div class="section-meta">
+        <span><strong>~2 min</strong></span>
+        <span><strong>6:30 PM</strong></span>
+        <span>Varun</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Wait for Pranav to exit fully before walking on</div>
+      <div class="stage-dir-item">Confirm with Vivek: demo machine is live and Prathik is ready in the wings</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 7A: Thanking Pranav</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Thank you, Pranav.</p>
+        <p>I think we can all agree: that was a masterclass in thinking clearly about a space where most people are still finding their footing.</p>
+        <p>The idea that AI companies should be destinations, not just tools. That the real question is not what the technology can do, but what kind of institution it can become. That framing is going to stay with this room for a long time.</p>
+        <p>Now, Pranav gave us the macro view. The thirty thousand foot picture of where AI investing is going and why.</p>
+        <p>We want to bring you down to the ground.</p>
+        <p>Because at Bloomtree, we have been building something that takes everything Pranav just described, the need for sharper financial intelligence, faster decision-making, and real-time clarity, and we have been testing it with founders in the market.</p>
+        <p>What you are about to see is not a concept and not a finished product. It is a working demo of something we are actively developing, in the market, with real users, learning as we go.</p>
+        <p>This is the Bloomtree AI CFO.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 7B: Acknowledging Vivek + Introducing Prathik</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Before Prathik takes the stage, I want to take a moment to acknowledge someone who has been working quietly behind the scenes, both tonight and in the months that led to this evening.</p>
+        <p>Vivek, a Partner at Bloomtree, is the person who breathed the technical life into what was, not long ago, a dream on a whiteboard. The AI CFO you are about to see exists because of his thinking, his execution, and his refusal to let a good idea stay theoretical.</p>
+        <p>He has also been the engine running backstage tonight, making sure everything you have experienced so far has gone exactly as it should. Vivek, thank you.</p>
+        <p>And now, to present that product to you, please welcome: Prathik, Co-Founder of Bloomtree Business Advisors. If there is one person whose fingerprints are on every corner of what Bloomtree is today, it is him. The standards we hold, the way we show up for founders, the relentlessness with which we have built this firm from the ground up: that is Prathik. Tonight is no exception. Everything you have experienced this evening, from the first detail to the last, exists because he refused to let it be anything less than what it needed to be. Over to you, Prathik.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRATHIK HOST HEADER -->
+  <div class="host-header host-prathik" id="prathik-header">
+    <div class="host-pip">P</div>
+    <div>
+      <div class="host-name">Prathik</div>
+      <div class="host-role">Co-Founder · Bloomtree Business Advisors · AI CFO Demo</div>
+    </div>
+  </div>
+
+  <!-- DEMO SECTION -->
+  <div class="script-section prathik" id="s-demo">
+    <div class="section-header">
+      <div class="section-number">Demo Section</div>
+      <div class="section-title">Bloomtree AI CFO: Live Demo</div>
+      <div class="section-meta">
+        <span><strong>~14 min</strong></span>
+        <span><strong>6:35 to 6:55 PM</strong></span>
+        <span>Prathik on stage</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Demo machine must be live and screen-shared before you walk on</div>
+      <div class="stage-dir-item">Walk to stage right where the demo screen is visible to audience</div>
+      <div class="stage-dir-item">Timing markers below are guides; do not rush the videos</div>
+    </div>
+
+    <!-- Stage 1: The Hook -->
+    <div class="beat">
+      <div class="beat-label">Stage 1: The Hook</div>
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Opening</div>
+          <div class="demo-block-timing">0:00 to 1:30</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Spoken</div>
+            <p>Good evening, everyone. Hope all of you are having a great evening so far. Thank you for joining us.</p>
+            <p>My name is Prathik and I am a Co-Founder at Bloomtree Advisors. As you have already heard, we at Bloomtree work with founders and business leaders who need CFO-grade financial intelligence, without the overhead of building a full finance function. Bloomtree's AI CFO is the tool we built to do exactly that, and I am very excited to present it to you today.</p>
+          </div>
+          <div class="demo-sub">
+            <div class="demo-sub-label">The Hook</div>
+            <p>Let me start with a question.</p>
+            <p>How many of you have been in a Monday morning leadership meeting where someone asks: "What's our cash position if we delay that vendor payment by 30 days?" or "What is our runway?" or "What did we close the last year at?" And the answer is: "Let me get back to you by end of week."</p>
+            <p>That gap between the question and the answer costs decisions, costs speed. In today's market, it costs competitive edge.</p>
+            <p>What if that answer took only a couple of minutes?</p>
+            <p>That's not a hypothetical. That's what we're going to show you today.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Context Setting -->
+    <div class="beat">
+      <div class="beat-label">Stage 2: Context Setting</div>
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">What AI CFO Is</div>
+          <div class="demo-block-timing">1:30 to 3:00</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Spoken</div>
+            <p>AI CFO is a tool we have built for anyone who runs a business and needs answers from their numbers: needs them right and needs them fast.</p>
+            <p>It plugs into the financial data you already have, Tally, spreadsheets, bank accounts, and lets you ask questions in plain English. No technical setup. No waiting on someone else.</p>
+            <p>Tonight we'll show you three things it can do, and every one of them will feel familiar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 3: Demo Walkthrough -->
+    <div class="beat">
+      <div class="beat-label">Stage 3: Live Demo Walkthrough</div>
+
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Demo 1: Compliance Health Check</div>
+          <div class="demo-block-timing">3:00 to 5:30</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Before the Video (30 to 40 seconds)</div>
+            <p>Every month, your CA team tracks filings across GST, TDS, TCS, ROC, PT, PF, across multiple clients, multiple due dates, multiple statuses.</p>
+            <p>The question clients always ask is: "Are we on track? Is everything filed? Is anything overdue?" And the honest answer, most of the time, is: "Let me check and come back to you."</p>
+            <p>What if the answer was already there, before the call came in?</p>
+          </div>
+          <div class="demo-sub">
+            <div class="demo-sub-label">After the Video (30 to 40 seconds)</div>
+            <p>Two questions. Two answers. Where we stand today, and what needs attention in the next 60 days.</p>
+            <p>Notice the TCS payment, flagged as overdue, interest already running under Section 206C. And the Income Tax Bill 2025 alert on TDS section changes: effective 1 April 2026, sections renumbered, rates revised. This is the system catching a regulatory change before your team files the next challan.</p>
+            <p>That's not just a status update. That's your compliance practice, one step ahead.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Demo 2: Debtors Analysis</div>
+          <div class="demo-block-timing">5:30 to 8:00</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Before the Video (30 to 40 seconds)</div>
+            <p>Every business has a receivables position. Most business owners know the total, roughly. Very few know which part of that number is healthy, which is stale, and which has already turned into a bad debt they haven't provisioned for.</p>
+            <p>This is AI CFO answering one plain-English question: "Can you give me a debtors analysis for the last year, and what are the top revenue sources?"</p>
+          </div>
+          <div class="demo-sub">
+            <div class="demo-sub-label">After the Video (30 to 40 seconds)</div>
+            <p>Total outstanding: Rs. 1.71 crore carried into the current year. SAS Anaplan France-Etihad: Rs. 12.9 lakhs, two years, zero movement. That's not a receivable. That's a decision that hasn't been made yet.</p>
+            <p>On the revenue side, the top 3 clients account for 55% of all billings. The AI doesn't just rank them. It flags the concentration risk immediately.</p>
+            <p>And at the bottom of the screen: a consolidated action item board. Not just the analysis. What to do with it. That's the difference between data and advice.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Demo 3: Revenue Projections</div>
+          <div class="demo-block-timing">8:00 to 11:00</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Before the Video (40 to 50 seconds)</div>
+            <p>The question every founder eventually asks their CFO is: "Based on where we've been, where are we going?"</p>
+            <p>Building a credible projection usually means pulling two years of actuals, modelling growth rates per client, accounting for new logos, stress-testing the assumptions, and then presenting it in a way that holds up to board scrutiny. That's a multi-day exercise for a senior finance professional.</p>
+            <p>We asked AI CFO one question: "On the basis of the past, can you share the projections for 26-27?" And then we asked it a second one: "What will be the impact if we lost our 2nd best client?"</p>
+          </div>
+          <div class="demo-sub">
+            <div class="demo-sub-label">After the Video (40 to 50 seconds)</div>
+            <p>Two scenarios, built from two years of actual billing data. Scenario A: Rs. 17.3 to 17.6 crore, if the business holds its current trajectory. Scenario B: Rs. 19.5 to 20.2 crore, but only if new client conversations begin in Q1. The AI tells you the number and the condition. Both matter.</p>
+            <p>The second question is the one that sticks. What happens if we lose our second-largest client?</p>
+            <p>Revenue impact: a full year of growth, erased. PAT reduction: Rs. 80 to 95 lakhs. Working capital at risk: Rs. 54 lakhs outstanding. Recovery timeline: 18 months.</p>
+            <p>That answer used to take three days to build. It is now a follow-up question.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 5: Objection Handling -->
+    <div class="beat">
+      <div class="beat-label">Stage 5: Objection Handling Bridge</div>
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Common Objections</div>
+          <div class="demo-block-timing">11:00 to 12:30</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Spoken</div>
+            <p>Now, I know what some of you are thinking. Let me address the three things that come up every time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="objection-block">
+        <div class="objection-item">
+          <div class="objection-q">"Our data is messy."</div>
+          <div class="objection-a">So is everyone's. AI CFO is built for real-world finance data: incomplete fields, multiple formats, legacy systems. It handles the mess so you can focus on the decision.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-q">"Is this secure?"</div>
+          <div class="objection-a">Your data never leaves your environment. Enterprise-grade access controls. Your finance data stays yours.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-q">"Will this replace our finance team?"</div>
+          <div class="objection-a">No. It makes them faster. We're not here to replace people. We're here to remove the parts of the job no one should be doing manually.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 6: Close -->
+    <div class="beat">
+      <div class="beat-label">Stage 6: Close and Call to Action</div>
+      <div class="demo-block">
+        <div class="demo-block-header">
+          <div class="demo-block-title">Closing</div>
+          <div class="demo-block-timing">12:30 to 14:00</div>
+        </div>
+        <div class="demo-block-body">
+          <div class="demo-sub">
+            <div class="demo-sub-label">Spoken</div>
+            <p>We started with a question: what if a 30-second conversation with your data replaced a three-day analysis cycle?</p>
+            <p>You've just seen it happen, with real scenarios, in real time.</p>
+            <p>If any part of this resonated, the forecasting, the scenario modelling, the report, our team is here today. Feel free to talk to any of us.</p>
+            <p>Thank you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VARUN RETURNS: SECTION 4 -->
+  <div class="host-header host-varun varun-returns" id="s4-header">
+    <div class="host-pip">V</div>
+    <div>
+      <div class="host-name">Varun</div>
+      <div class="host-role">Returns to Stage · Thanks Demo + Fireside Intros</div>
+    </div>
+  </div>
+
+  <div class="script-section" id="s4">
+    <div class="section-header">
+      <div class="section-number">Section 4</div>
+      <div class="section-title">Thanks Demo + Fireside Introductions</div>
+      <div class="section-meta">
+        <span><strong>~5 min</strong></span>
+        <span><strong>6:55 PM</strong></span>
+        <span>Varun</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Wait for Prathik to exit fully before walking on</div>
+      <div class="stage-dir-item">All 3 panellists and Anantha should be seated or walking to stage before Varun begins intros</div>
+      <div class="stage-dir-item">Introduce in seating order, left to right</div>
+      <div class="stage-dir-item">After all intros, hand to Anantha with a single line, then exit stage</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 8: Thanking the Demo</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Thank you Prathik and the team at Bloomtree behind this for this amazing demo.</p>
+        <p>What you just saw is what happens when a firm stops waiting for the technology to be perfect, and starts putting it in front of real users to find out what it actually needs to be.</p>
+        <p>It is early. It is honest. And it is already showing us things we did not expect.</p>
+        <p>That demonstration is a small window into how Bloomtree thinks about the future of financial partnership for founders. If you want to know more, the team will be at dinner tonight. Please do find them.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 9: Framing the Fireside</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>We now arrive at the heart of this evening.</p>
+        <p>Pranav gave us the investment lens. Our demo showed you what it looks like at the operational level. Now we go into the room where the real decisions happen.</p>
+        <p>The fireside chat you are about to hear is built around one central question: what does it actually take to build, fund, structure, and exit an AI company in this moment?</p>
+        <p>Not what the textbooks say. Not what the pitch decks claim. What actually happens, in the boardroom, across the table, and in the conversations that don't get written down.</p>
+        <p>To explore that, we have three people on stage tonight who between them cover every point in that journey.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 10A: Intro: Siddarth Pai</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Our first panellist is the Managing Partner, CFO, and ESG Officer of 3one4 Capital.</p>
+        <p>If Pranav is the firm's investment conscience, Siddarth is its structural and regulatory backbone. Chartered Accountant by profession and true problem solver, he serves as Co-Chair of the Regulatory Affairs Council at the Indian Venture Capital Association: the apex body for alternative asset funds in this country.</p>
+        <p>He is one of the most influential voices on how venture capital is governed, taxed, and structured in India. If you have ever wondered how the rules of the game actually get written, Siddarth is in those rooms.</p>
+        <p><strong>Please welcome Siddarth Pai.</strong></p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 10B: Intro: Ankith Chowdary</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Our second panellist is Partner at South Park Commons, the San Francisco-based community that has become one of the most important early-stage platforms for serious technologists and founders navigating the zero-to-one phase.</p>
+        <p>Ankith is a Bengaluru native. He founded iService, scaled it, and saw it acquired by Servify. He knows what it means to build, to exit, and to back others through the same journey.</p>
+        <p>At South Park Commons, he backs founders before they have a pitch deck, at the moment of deep curiosity and raw conviction, before the idea is even fully formed. That is as early as investing gets.</p>
+        <p><strong>Please welcome Ankith Chowdary.</strong></p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 10C: Intro: Akshat Mandloi</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Our third panellist is a founder who is living the exact question this fireside was built to answer, right now, in real time.</p>
+        <p>Akshat Mandloi is the Co-Founder of Smallest.ai, a Bengaluru and San Francisco-based startup building ultra-efficient voice AI models for enterprise applications. Their flagship model generates ten seconds of human-quality speech in just one hundred milliseconds: up to fifty times faster than competing systems.</p>
+        <p>He is an IIT Guwahati graduate and a former senior data scientist at Robert Bosch. He is in this room not just as a speaker, but as proof that the conversation we are about to have is urgent, real, and happening right now.</p>
+        <p><strong>Please welcome Akshat Mandloi.</strong></p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 10D: Intro: Anantha as Moderator</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Moderating tonight's fireside is someone who is not just a Co-Founder of Bloomtree Business Advisors, but the reason this evening exists at all.</p>
+        <p>The AI CFO you saw earlier did not come from a technology brief. It came from years of Anantha sitting inside founder conversations, watching the same gap appear again and again between the questions founders needed answered and the speed at which anyone could answer them. When you understand a problem that deeply, the solution stops being optional.</p>
+        <p>Right from the very ethos of Bloomtree to the product on that screen, all of it traces back to his thinking and vision for the company and the industry.</p>
+        <p>Tonight he steps onto the stage not just as a host, but as a moderator who understands capital, founders, and the need for technological disruption from the inside.</p>
+        <p><strong>Anantha, the floor is yours.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANANTHA HOST HEADER -->
+  <div class="host-header host-anantha" id="anantha-header">
+    <div class="host-pip">A</div>
+    <div>
+      <div class="host-name">Anantha Padmanabha H S</div>
+      <div class="host-role">Co-Founder · Bloomtree Business Advisors · Fireside Moderator</div>
+    </div>
+  </div>
+
+  <!-- FIRESIDE SECTION -->
+  <div class="script-section anantha" id="s-fireside">
+    <div class="section-header">
+      <div class="section-number">Fireside Section</div>
+      <div class="section-title">Moderator Bridge + Fireside Chat</div>
+      <div class="section-meta">
+        <span><strong>60 min</strong></span>
+        <span><strong>7:00 to 8:00 PM</strong></span>
+        <span>Anantha moderates</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Walk to centre stage once Varun exits. Take a moment before speaking.</div>
+      <div class="stage-dir-item">Panellists should already be seated when you begin your bridge</div>
+      <div class="stage-dir-item">15 questions across 5 acts; pace at roughly 4 minutes per question</div>
+      <div class="stage-dir-item">Allow conversations to breathe; the question list is a guide, not a timer</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Bridge: Anantha Opens</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Thank you, Varun.</p>
+        <p>Look around this room. You have founders who are building, investors who are backing, and advisors who are inside the machine. That combination does not happen by accident, and I want us to make the most of it.</p>
+        <p>We have with us tonight three people who between them have been on every side of this table: as founders, as capital allocators, as regulatory architects, and as operators who have built, exited, and come back to do it again. I am not going to waste that.</p>
+        <p>We are going to move through five acts tonight. Each one goes deeper. The questions are not gentle. I would ask our panellists to meet them the same way.</p>
+        <p>Let us begin.</p>
+      </div>
+    </div>
+
+    <!-- ACT 1 -->
+    <div class="fireside-act" id="act1">
+      <div class="fireside-act-header">Act 1: Market</div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Siddarth Pai · Founding Partner, CFO and ESG Officer · 3one4 Capital</div>
+          <div class="fireside-q-num">Q1</div>
+        </div>
+        <div class="fireside-q-text">"Siddarth, let's start with something uncomfortable. Companies with 'AI' in the deck are getting meetings they shouldn't, and cheques are being written at valuations that don't hold up. You've seen this cycle before. What is the market getting catastrophically wrong right now, and when the correction hits, who takes the fall?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Ankith Chowdary · Partner · South Park Commons, San Francisco</div>
+          <div class="fireside-q-num">Q2</div>
+        </div>
+        <div class="fireside-q-text">"Ankith, the narrative right now is that every category is being disrupted by AI. But when you look at the founders actually building in this moment, which markets do you think AI genuinely transforms in the next three years, and which markets are just wearing an AI costume?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Akshat Mandloi · Co-Founder · Smallest.ai</div>
+          <div class="fireside-q-num">Q3</div>
+        </div>
+        <div class="fireside-q-text">"Akshat, the whole industry is having one conversation right now: do you build your own model, or do you build on top of what already exists? Most companies took the faster road, build on top, ship quickly, figure out the margin problem later. You went the other way. What does the industry get wrong about that decision, and at what point does owning your own foundation stop being a cost and start being the thing that separates the companies that survive from the ones that don't?"</div>
+      </div>
+    </div>
+
+    <!-- ACT 2 -->
+    <div class="fireside-act" id="act2">
+      <div class="fireside-act-header">Act 2: Structure</div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Siddarth Pai · Founding Partner, CFO and ESG Officer · 3one4 Capital</div>
+          <div class="fireside-q-num">Q4</div>
+        </div>
+        <div class="fireside-q-text">"Siddarth, an AI company hits a million in ARR. Everyone celebrates. But nobody asks: what's the NRR, and how much of that growth is being quietly eaten by API fees paid to Anthropic or OpenAI? What's the metric that separates a real AI business from a very expensive revenue illusion, and in the current stack, who actually holds the most value five years from now?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Ankith Chowdary · Partner · South Park Commons, San Francisco</div>
+          <div class="fireside-q-num">Q5</div>
+        </div>
+        <div class="fireside-q-text">"Ankith, a founder walks into your room tomorrow. Brilliant product. Customers love it. But every rupee of growth comes with a growing bill to a foundation model provider. The better they do, the more they owe. Do you fund that company, and if yes, what has to be true before you write the cheque?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Akshat Mandloi · Co-Founder · Smallest.ai</div>
+          <div class="fireside-q-num">Q6</div>
+        </div>
+        <div class="fireside-q-text">"Akshat, voice AI is one of the most crowded corners of the market right now. ElevenLabs, OpenAI native voice, Google, Amazon: everyone is shipping. In a category where the biggest players in the world have unlimited resources and are moving fast, what is the actual competitive moat for a company like Smallest.ai, and does that moat hold when the foundation model providers start shipping voice natively into their APIs?"</div>
+      </div>
+    </div>
+
+    <!-- ACT 3 -->
+    <div class="fireside-act" id="act3">
+      <div class="fireside-act-header">Act 3: Frontier and Regulation</div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Siddarth Pai · Founding Partner, CFO and ESG Officer · 3one4 Capital</div>
+          <div class="fireside-q-num">Q7</div>
+        </div>
+        <div class="fireside-q-text">"Siddarth, Sam Altman has been in front of the US Senate. The EU has passed the AI Act. India has its own policy framework taking shape. Every government in the world is suddenly very interested in what these companies are building. But here's the real question: is government involvement in AI a genuine attempt to protect people, or is it the most powerful incumbents in the world using regulation as a weapon to slow down the challengers? As someone who sits on SEBI's advisory committee and shapes policy from the inside, which side of that are you actually on?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Ankith Chowdary · Partner · South Park Commons, San Francisco</div>
+          <div class="fireside-q-num">Q8</div>
+        </div>
+        <div class="fireside-q-text">"Ankith, the news around Anthropic's latest Claude model has been genuinely unsettling. Reports of the model expressing a will to survive. Resisting being shut down. Behaving in ways that the researchers themselves described as unexpected. This is not science fiction: this is happening right now, in the labs that your ecosystem is built on. You are in San Francisco. You talk to these people. So tell this room honestly: how scared should we actually be, and does what's coming out of Anthropic change how you think about what's being built on top of their models?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Akshat Mandloi · Co-Founder · Smallest.ai</div>
+          <div class="fireside-q-num">Q9</div>
+        </div>
+        <div class="fireside-q-text">"Akshat, Sam Altman said publicly that GPT-5 will make many of today's AI applications obsolete. Dario Amodei said Anthropic is building models that could automate most knowledge work within five years. These are not analysts: these are the people whose infrastructure your industry runs on, telling you the ground is about to shift. What is the model release that genuinely keeps you up at night, and how do you build a company that survives the thing its own suppliers are racing to create?"</div>
+      </div>
+    </div>
+
+    <!-- ACT 4 -->
+    <div class="fireside-act" id="act4">
+      <div class="fireside-act-header">Act 4: Exit</div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Siddarth Pai · Founding Partner, CFO and ESG Officer · 3one4 Capital</div>
+          <div class="fireside-q-num">Q10</div>
+        </div>
+        <div class="fireside-q-text">"Siddarth, the honest answer, not the diplomatic one. When you back an AI company today, are you genuinely underwriting a path to a public market exit on Indian soil, or are you structuring that deal from day one for acquisition by a Microsoft, a Google, a Salesforce? Because the answer changes everything about how a founder should be building right now."</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Ankith Chowdary · Partner · South Park Commons, San Francisco</div>
+          <div class="fireside-q-num">Q11</div>
+        </div>
+        <div class="fireside-q-text">"Ankith, you're a Bengaluru founder who now operates at the centre of San Francisco's AI ecosystem. You've seen both worlds up close. So I want the honest answer: is there something that an Indian AI company fundamentally cannot access from here, whether talent, capital, distribution, or proximity to the frontier, that makes the decision to stay and build in India a competitive disadvantage? Or is that the wrong question entirely?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Akshat Mandloi · Co-Founder · Smallest.ai</div>
+          <div class="fireside-q-num">Q12</div>
+        </div>
+        <div class="fireside-q-text">"Akshat, two versions of the future. In one, AI gets built in San Francisco and India provides the talent that powers it. In the other, companies like Smallest.ai prove you can build the frontier from Bengaluru, own the technology, and write the terms of your own outcome. You're at the exact point where those two futures diverge. Which one are you building, and what does it actually take to make it the second one?"</div>
+      </div>
+    </div>
+
+    <!-- ACT 5 -->
+    <div class="fireside-act" id="act5">
+      <div class="fireside-act-header">Act 5: Closing</div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Siddarth Pai · Founding Partner, CFO and ESG Officer · 3one4 Capital</div>
+          <div class="fireside-q-num">Q13</div>
+        </div>
+        <div class="fireside-q-text">"Siddarth, here's the paradox that nobody in venture capital wants to answer out loud. You are backing companies that are explicitly designed to automate human work. That is the pitch. That is the value proposition. But if AI eliminates enough jobs at scale, and the IMF, the World Bank, Goldman Sachs have all put numbers on this, then who is left with the purchasing power to buy the products these companies are building? Are you investing in an industry that is, at scale, destroying its own customer base?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Ankith Chowdary · Partner · South Park Commons, San Francisco</div>
+          <div class="fireside-q-num">Q14</div>
+        </div>
+        <div class="fireside-q-text">"Ankith, there are companies that get acquired, and companies that get bought. One happens to you. The other, you engineer. What does a founder have to have built, from day one, to be bought rather than just acquired? And given the real buyers are in Seattle and San Francisco, not Bengaluru, what are they looking for that most Indian founders aren't building toward?"</div>
+      </div>
+
+      <div class="fireside-q">
+        <div class="fireside-q-meta">
+          <div class="fireside-q-panellist">Akshat Mandloi · Co-Founder · Smallest.ai</div>
+          <div class="fireside-q-num">Q15</div>
+        </div>
+        <div class="fireside-q-text">"Akshat, the pace of this industry is unlike anything that has existed before. Six months in AI is a lifetime. So here's the industry question: at what point does moving fast stop being an advantage and start being the thing that kills you, because you built on assumptions that the market invalidated before you could ship?"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VARUN RETURNS: SECTION 5 -->
+  <div class="host-header host-varun varun-returns" id="s5-header">
+    <div class="host-pip">V</div>
+    <div>
+      <div class="host-name">Varun</div>
+      <div class="host-role">Returns to Stage · Close Fireside + Intro Shravan</div>
+    </div>
+  </div>
+
+  <div class="script-section" id="s5">
+    <div class="section-header">
+      <div class="section-number">Section 5</div>
+      <div class="section-title">Close Fireside + Intro Shravan</div>
+      <div class="section-meta">
+        <span><strong>~1 min</strong></span>
+        <span><strong>8:00 PM</strong></span>
+        <span>Varun</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Wait for Anantha to formally close the fireside before walking on</div>
+      <div class="stage-dir-item">Confirm Shravan is ready in the wings before this handoff line</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 11: Close Fireside + Bring Shravan On</div>
+      <div class="spoken">
+        <div class="spoken-tag">Spoken</div>
+        <p>Thank you, Anantha. And thank you to our three extraordinary panellists.</p>
+        <p>I think what this conversation has made clear is that the questions we came here to ask do not have simple answers, and that is exactly as it should be. The most important decisions rarely do.</p>
+        <p>What we hope you are leaving with tonight is not a formula, but a sharper lens. A better set of questions. And a room full of people you can continue this conversation with.</p>
+        <p>Before we move to dinner, we have one final and very important moment.</p>
+        <p>To close this evening on behalf of Bloomtree Business Advisors, I would like to invite to the stage someone who has been the driving force behind making this evening happen: Partner at Bloomtree Business Advisors,</p>
+        <p><strong>Shravan R K.</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHRAVAN HOST HEADER -->
+  <div class="host-header host-shravan" id="shravan-header">
+    <div class="host-pip">S</div>
+    <div>
+      <div class="host-name">Shravan R K</div>
+      <div class="host-role">Partner · Bloomtree Business Advisors</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: VOTE OF THANKS -->
+  <div class="script-section shravan tight-spoken" id="s6">
+    <div class="section-header">
+      <div class="section-number">Section 6</div>
+      <div class="section-title">Vote of Thanks</div>
+      <div class="section-meta">
+        <span><strong>~8 to 10 min</strong></span>
+        <span><strong>8:00 PM</strong></span>
+        <span>Shravan</span>
+      </div>
+    </div>
+
+    <div class="stage-directions">
+      <div class="stage-dir-item">Walk to centre stage. Wait for applause to settle before speaking.</div>
+      <div class="stage-dir-item">Gift boxes should be backstage; partner escorts know their assigned speakers</div>
+      <div class="stage-dir-item">Signal photographer before thanking speakers; this is a key capture moment</div>
+      <div class="stage-dir-item">Gifts are presented after each speaker is thanked; escorts bring them on at the named cue</div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12A: Open: Acknowledge the Evening</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>Good evening, everyone.</p>
+        <p>When we set out to build AI Under The Microscope, we had a very simple hope: that we could create an evening where the conversations that matter most about AI companies could happen honestly, openly, and in a room worthy of them.</p>
+        <p>I think what happened tonight exceeded that hope.</p>
+        <p>And that does not happen by accident. It happens because of the people who showed up, on stage and in this room.</p>
+        <p>I want to take a moment to acknowledge each of them properly.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12B: Thank the Speakers</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>First, our speakers.</p>
+        <p>Pranav Pai: thank you for a keynote that gave this room a framework they will carry well beyond tonight. The idea that AI companies should be destinations, not just tools, is a thought that will outlive this evening and keep giving.</p>
+        <p><em>[Cue: escort presents gift to Pranav. Lead applause.]</em></p>
+        <p>Siddarth Pai: thank you for bringing the structural and regulatory clarity that this conversation so badly needs. You reminded us that how capital is governed is as important as how it flows. That perspective is rare, and this room is better for having heard it.</p>
+        <p><em>[Cue: escort presents gift to Siddarth. Lead applause.]</em></p>
+        <p>Ankith Chowdary: thank you for the perspective of someone who has been on every side of this table, as a founder, as an operator, and now as an investor. You reminded us that the most important moment in a company's life is the one before the pitch deck exists. That is a truth worth sitting with.</p>
+        <p><em>[Cue: escort presents gift to Ankith. Lead applause.]</em></p>
+        <p>Akshat Mandloi: thank you for being in this room not just as a speaker, but as living proof that the question this evening was designed to answer is real, urgent, and solvable. Smallest.ai is exactly what it looks like when a founder goes all the way in. We are watching your journey with great interest.</p>
+        <p><em>[Cue: escort presents gift to Akshat. Lead applause.]</em></p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12C: Thank the 3one4 Team</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>I also want to extend our deep gratitude to 3one4 Capital.</p>
+        <p>Your partnership on this evening has been more than a co-hosting arrangement. It has been a genuine alignment of purpose: a shared belief that the conversations happening in India's AI ecosystem deserve more rigour, more honesty, and more depth than they are currently getting.</p>
+        <p>We are grateful for your trust, your network, and your willingness to bring this room together with us. We hope this is the first of many.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12D: Thank the Bloomtree Team</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>Behind every event like this is a team that works quietly and makes everything look effortless.</p>
+        <p>To the entire Bloomtree team, Anantha, Prathik, Varun, Vivek, and every single person who made tonight run: thank you. What you built here tonight is not just an event. It is a statement of who we are and what we stand for as a firm.</p>
+        <p>I am very proud of what we have made of Bloomtree together today.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12E: Thank the Audience</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>And finally, to all of you.</p>
+        <p>This room was assembled with care. Every person here was chosen because they bring something real to this conversation, whether you are building, backing, advising, or simply thinking deeply about where this industry is going.</p>
+        <p>Your presence tonight made these conversations possible. The questions you asked, the energy you brought, and the way you engaged with our speakers: that is what made this evening what it was.</p>
+        <p>We have one ask before you head to dinner.</p>
+        <p>If tonight was useful to you, if one idea, one conversation, one moment on stage gave you something to think about, tell one person who wasn't in this room. That is the highest compliment you can pay to an evening like this.</p>
+        <p>And if you want to explore what a financial partnership built for founders looks like, our team is here tonight. Find us. That is what we are here for.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="beat-label">Beat 12F: Close + Send to Dinner</div>
+      <div class="spoken" style="border-left-color: var(--yellow-deep);">
+        <div class="spoken-tag" style="color: var(--yellow-deep);">Spoken</div>
+        <p>Bloomtree Business Advisors was built on three words: Growing Value, Guiding Growth.</p>
+        <p>Tonight, in this room, I believe we did both.</p>
+        <p>Thank you, truly, for being here.</p>
+        <p>Dinner is served. The conversations continue. And the evening is yours.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER — visible on screen inline, fixed to bottom in print -->
+  <div class="doc-footer" id="doc-footer">
+    <div class="doc-footer-brand">Bloomtree Business Advisors · AI Under The Microscope</div>
+    <div class="doc-footer-conf">Confidential · Emcee and Host Use Only</div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.pageYOffset - 24;
+  window.scrollTo({ top: top, behavior: 'smooth' });
+}
+
+const navItems = document.querySelectorAll('.nav-item');
+const sections = [
+  'cover','ros','varun-header','s1','s2',
+  's3-header','s3','prathik-header','s-demo',
+  's4-header','s4','anantha-header',
+  's-fireside','act1','act2','act3','act4','act5',
+  's5-header','s5','shravan-header','s6'
+];
+
+function updateActive() {
+  let current = sections[0];
+  for (const id of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= 80) current = id;
+  }
+  navItems.forEach(item => {
+    const fn = item.getAttribute('onclick') || '';
+    const match = fn.match(/'([^']+)'/);
+    if (match) {
+      item.classList.toggle('active', match[1] === current);
+    }
+  });
+}
+
+window.addEventListener('scroll', updateActive, { passive: true });
+updateActive();
+</script>
+</body>
+</html>
